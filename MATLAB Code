@@ -1,0 +1,40 @@
+clc;
+clear;
+close all;
+
+nx = 30; ny = 30;
+nt = 200;
+
+dx = 1; dy = 1;
+dt = 0.1;
+
+D = 0.1;
+
+lambda_x = D*dt/dx^2;
+lambda_y = D*dt/dy^2;
+
+C = zeros(nx, ny);
+
+% Initial pollutant source
+C(15,15) = 1;
+
+for n = 1:nt
+    C_new = C;
+    
+    for i = 2:nx-1
+        for j = 2:ny-1
+            
+            C_new(i,j) = C(i,j) + ...
+                lambda_x*(C(i+1,j) - 2*C(i,j) + C(i-1,j)) + ...
+                lambda_y*(C(i,j+1) - 2*C(i,j) + C(i,j-1));
+        end
+    end
+    
+    C = C_new;
+end
+
+surf(C)
+title('Pollutant Diffusion in Water Body')
+xlabel('X')
+ylabel('Y')
+zlabel('Concentration')
